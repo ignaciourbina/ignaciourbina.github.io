@@ -22,9 +22,13 @@ export default function About() {
     <div className="reading-container py-12">
       {/* Header with profile */}
       <div className="flex flex-col md:flex-row gap-8 items-center md:items-start mb-16">
-        <div className="w-40 h-40 rounded-full bg-ink flex items-center justify-center text-white text-5xl font-extrabold shrink-0 tracking-tight">
-          {about.profile.initials}
-        </div>
+        <img
+          src={about.profile.photoUrl}
+          alt={site.meta.author}
+          width={400}
+          height={400}
+          className="w-40 h-40 max-w-none rounded-full object-cover border border-line shrink-0"
+        />
         <div className="text-center md:text-left">
           <h1 className="text-3xl md:text-4xl font-extrabold text-ink mb-4">{about.page.title}</h1>
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
