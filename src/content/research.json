@@ -1,7 +1,13 @@
 {
   "page": {
     "title": "Research",
-    "subtitle": "Political behavior, public opinion, political economy, and computational social science"
+    "subtitle": "Political behavior, public opinion, political economy, and computational social science",
+    "photo": {
+      "src": "/images/apsa-poster.jpg",
+      "alt": "Ignacio Urbina presenting his poster to a visitor at APSA 2026",
+      "linkLabel": "APSA 2026 poster session · Open the interactive poster →",
+      "posterUrl": "/poster/index.html"
+    }
   },
   "dissertation": {
     "title": "Three Essays on the Political Implications of AI",
