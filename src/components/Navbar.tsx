@@ -2,12 +2,14 @@ import { Link, NavLink } from 'react-router-dom'
 import { Github, Linkedin, Mail, Menu, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { site } from '../content'
+import OrcidIcon from './OrcidIcon'
 
 const navLinks = site.navigation.links
 
 const socialLinks = [
   { href: site.social.github.url, icon: Github, label: site.social.github.label },
   { href: site.social.linkedin.url, icon: Linkedin, label: site.social.linkedin.label },
+  { href: site.social.orcid.url, icon: OrcidIcon, label: site.social.orcid.label },
   { href: `mailto:${site.social.email.address}`, icon: Mail, label: site.social.email.label },
 ]
 

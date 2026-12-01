@@ -56,6 +56,10 @@
       "url": "https://www.linkedin.com/in/ignaciourbinah/",
       "label": "LinkedIn"
     },
+    "orcid": {
+      "url": "https://orcid.org/0009-0005-0291-576X",
+      "label": "ORCID"
+    },
     "email": {
       "address": "ignacio.urbina@stonybrook.edu",
       "label": "Email"
