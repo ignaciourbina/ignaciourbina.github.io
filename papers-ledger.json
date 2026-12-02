@@ -1,0 +1,204 @@
+{
+  "about": [
+    "One entry per paper with a PDF on the Research page. `project` is relative to research-anvil/ (this repo's parent folder); every other path in a paper entry is relative to its project.",
+    "Each file records the build that is live on the site: `sha256` of its text original in pdf-sources/, and `sourceSha256` of the source build(s) it was made from, in the order of `sources`.",
+    "`derive` says how the text original was made from `sources`: a straight copy, a page range, or a join.",
+    "`npm run check:papers` compares all of this with the files on disk and lists newer manuscript-sized PDFs in each project's `watch` folders."
+  ],
+  "updateSteps": [
+    "1. npm run check:papers: lists the papers whose source build changed or whose project has newer PDFs.",
+    "2. For each paper to update, rebuild in its project if needed (see `build`), then make the text original as `derive` says and save it as pdf-sources/<web>.",
+    "3. bash scripts/flatten-pdfs.sh <web>: writes the image-only copy to public/files/ and refreshes src/content/pdfVersions.json.",
+    "4. Point `sources` at the new build if its path changed, then run npm run check:papers -- --record <id> [<web> ...] to store the new hashes, page counts and dates.",
+    "5. Update the paper's entry in src/content/research.json if its claims, sample sizes or status changed; npm run build; commit and push."
+  ],
+  "papers": [
+    {
+      "id": "cam",
+      "title": "The Conditional Activation Model: Uncovering Policy Demand Responses to AI-Driven Automation",
+      "project": "01-Active/cam-policy-demand-automation",
+      "tex": ["manuscript/v11/master.tex"],
+      "build": "latexmk -xelatex master.tex in manuscript/v11/. master.pdf holds the paper (pp. 1-17) and the Supplemental Information (pp. 18-52, S1-S35).",
+      "watch": ["manuscript"],
+      "files": [
+        {
+          "web": "cam-working-paper.pdf",
+          "label": "Paper with Supplemental Information",
+          "sources": ["manuscript/v11/master.pdf"],
+          "derive": "copy",
+          "pages": 52,
+          "sha256": "578a367eb3c300786d84340bcfc16b98d8f30c2daa74ae00c40e2f53ec625742",
+          "sourceSha256": ["578a367eb3c300786d84340bcfc16b98d8f30c2daa74ae00c40e2f53ec625742"],
+          "sourceBuilt": "2026-11-22T21:46:42-05:00",
+          "published": "2026-11-22",
+          "note": "Built from CAM repository commit 4e3e7c2."
+        },
+        {
+          "web": "cam-appendix.pdf",
+          "label": "Supplemental Information",
+          "sources": ["manuscript/v11/master.pdf"],
+          "derive": "pages 18-52 of sources[0]: from the page titled 'Supplemental Information' to the end",
+          "pages": 35,
+          "sha256": null,
+          "sourceSha256": ["578a367eb3c300786d84340bcfc16b98d8f30c2daa74ae00c40e2f53ec625742"],
+          "sourceBuilt": "2026-11-22T21:46:42-05:00",
+          "published": "2026-11-23",
+          "note": "No text original was kept in pdf-sources/ and how this file was made is not recorded. Its pages match pp. 18-52 of the Nov 22 build, so that build is assumed as its source."
+        }
+      ]
+    },
+    {
+      "id": "ai-attitudes",
+      "title": "Beyond Pro- and Anti-AI: The Structure of Artificial Intelligence Attitudes in Mass Publics",
+      "project": "01-Active/aiattitudes-pew",
+      "tex": ["manuscript/version-7/main.tex", "manuscript/version-7/supplement.tex"],
+      "build": "Compile main.tex and supplement.tex in manuscript/version-7/.",
+      "watch": ["manuscript"],
+      "files": [
+        {
+          "web": "ai-attitudes-working-paper.pdf",
+          "label": "Paper with Supplementary Material S1-S11",
+          "sources": ["manuscript/version-7/main.pdf", "manuscript/version-7/supplement.pdf"],
+          "derive": "join sources in order: main (17 pp), then supplement (26 pp)",
+          "pages": 43,
+          "sha256": "2804f2c5d4acc006380d889deadd7ee7e3da4c06a9c9c741cdd5744d780b4535",
+          "sourceSha256": [
+            "969b7bcc7657e449602a1a3ac7dcb86c4292e86e394208d77d78e6ee1bf11dc7",
+            "c41e2654acabe704d8fb6101adece5e98db723ca678235656d1da138c34691d5"
+          ],
+          "sourceBuilt": "2026-11-22T13:35:36-05:00",
+          "published": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "fractured-trust",
+      "title": "Fractured Trust: The Spillover Effects of Police Violence on Satisfaction with Democracy and Political Trust",
+      "project": "01-Active/fractured-trust",
+      "tex": ["studies/overleaf/main_manuscript_anonymous.tex", "studies/overleaf/appendix.tex"],
+      "build": "Compile in studies/overleaf/ (anonymized APSR submission).",
+      "watch": ["studies/overleaf", "studies/overleaf-bjps/pdf"],
+      "files": [
+        {
+          "web": "fractured-trust-working-paper.pdf",
+          "label": "Paper (anonymized)",
+          "sources": ["studies/overleaf/main_manuscript_anonymous.pdf"],
+          "derive": "copy",
+          "pages": 36,
+          "sha256": "99aa597d68b034eedf3811fb1bc5f538cedb2c22a7eefb68f5f3b6718b0f4bbc",
+          "sourceSha256": ["99aa597d68b034eedf3811fb1bc5f538cedb2c22a7eefb68f5f3b6718b0f4bbc"],
+          "sourceBuilt": "2026-11-04T18:51:20-05:00",
+          "published": "2026-11-05"
+        },
+        {
+          "web": "fractured-trust-appendix.pdf",
+          "label": "Supplementary Information (anonymized)",
+          "sources": ["studies/overleaf/appendix.pdf"],
+          "derive": "copy",
+          "pages": 81,
+          "sha256": "6725e2c02e3eea35311ec6af7726ed433328fa68e96c61963d93487d206e8b2b",
+          "sourceSha256": ["6725e2c02e3eea35311ec6af7726ed433328fa68e96c61963d93487d206e8b2b"],
+          "sourceBuilt": "2026-11-04T19:12:31-05:00",
+          "published": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": "automation-redistribution",
+      "title": "Automation Risk, Redistribution, and Economic Vulnerability: Evidence from the European Social Survey, 2002–2022",
+      "project": "01-Active/automation-exposure-cpe/papers/automation-redistribution-panel",
+      "tex": ["manuscript/writing-sample-2026-11-19/tex/main.tex"],
+      "build": "manuscript/writing-sample-2026-11-19/build.sh compiles tex/main.tex (main text, references and Section 8 appendix) and writes candidates/ws-R<round>-Ignacio Urbina - Writing Sample.pdf (main text plus a page pointing to the Online Appendix).",
+      "watch": ["manuscript", "rebuild"],
+      "files": [
+        {
+          "web": "automation-redistribution-working-paper.pdf",
+          "label": "Paper",
+          "sources": [
+            "manuscript/writing-sample-2026-11-19/candidates/ws-R25-Ignacio Urbina - Writing Sample.pdf"
+          ],
+          "derive": "copy",
+          "pages": 35,
+          "sha256": "47a8ad5d479361949ddfbacc6e8de645427fae37e0cfd53b26540d5e53923365",
+          "sourceSha256": ["47a8ad5d479361949ddfbacc6e8de645427fae37e0cfd53b26540d5e53923365"],
+          "sourceBuilt": "2026-11-18T23:31:44-05:00",
+          "published": "2026-11-19",
+          "note": "Round R25. A new round writes a new candidates/ file, so point `sources` at it."
+        },
+        {
+          "web": "automation-redistribution-appendix.pdf",
+          "label": "Online Appendix",
+          "sources": ["manuscript/writing-sample-2026-11-19/tex/main.pdf"],
+          "derive": "pages 35-103 of sources[0]: Section 8 to the end, pages A-1 to A-69",
+          "pages": 69,
+          "sha256": "a4c9408ac40c32018cc26cb610d9fa957831fffbe6bd15b17b3458ba9c9edf82",
+          "sourceSha256": ["eb1599da4f0358929e637293acfe62c061a0518eb023ebb3fae33998d27e6f99"],
+          "sourceBuilt": "2026-11-18T23:31:43-05:00",
+          "published": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "aicoop",
+      "title": "Communication and Cooperation with Human and Artificial Agents",
+      "project": "01-Active/com-coop-ai",
+      "tex": ["submission-bit/source/main.tex"],
+      "build": "submission-bit/ (Makefile, build.py): Behaviour & Information Technology review copy, manuscript plus supplement.",
+      "watch": ["submission-bit", "submission-package", "paper-manuscript"],
+      "files": [
+        {
+          "web": "aicoop-working-paper.pdf",
+          "label": "Paper with supplement (anonymized)",
+          "sources": ["submission-bit/source/main.pdf"],
+          "derive": "copy",
+          "pages": 70,
+          "sha256": "611dc407e16eb9e5bacd89c804d0a9a6b1187596db3c280c63834cbc336a1222",
+          "sourceSha256": ["611dc407e16eb9e5bacd89c804d0a9a6b1187596db3c280c63834cbc336a1222"],
+          "sourceBuilt": "2026-11-03T04:19:03-05:00",
+          "published": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": "austerity-coercion",
+      "title": "Austerity, Democracy, and Coercion: A Model of Fiscal Pressure and the Severity of Protest Policing",
+      "project": "01-Active/austerity-coercion",
+      "tex": [
+        "manuscript/versions/v2026-10-13_i_austerity-democracy-coercion-title/manuscript/repressive-democracies.tex"
+      ],
+      "build": "make ajps (project root) compiles the release named in manuscript/latest.json without the byline and splits it into manuscript/build/ajps/main.pdf and appendix.pdf.",
+      "watch": ["manuscript/versions"],
+      "files": [
+        {
+          "web": "repressive-democracies-working-paper.pdf",
+          "label": "Paper (anonymized)",
+          "sources": ["manuscript/build/ajps/main.pdf"],
+          "derive": "copy",
+          "pages": 43,
+          "sha256": "2660da223cda90a3f634095d508c43c09a9853afa3e6b864a4d725c16f2bfc1a",
+          "sourceSha256": ["2660da223cda90a3f634095d508c43c09a9853afa3e6b864a4d725c16f2bfc1a"],
+          "sourceBuilt": "2026-10-14T08:17:48-04:00",
+          "published": "2026-10-14",
+          "note": "Built from release i (v2026-10-13)."
+        },
+        {
+          "web": "repressive-democracies-appendix.pdf",
+          "label": "Appendix (anonymized)",
+          "sources": ["manuscript/build/ajps/appendix.pdf"],
+          "derive": "copy",
+          "pages": 11,
+          "sha256": "c3945553c0a5c36e262c0a500bf999986e2a7c7f67e116ed8e83435c1690e6d9",
+          "sourceSha256": ["c3945553c0a5c36e262c0a500bf999986e2a7c7f67e116ed8e83435c1690e6d9"],
+          "sourceBuilt": "2026-10-14T08:17:49-04:00",
+          "published": "2026-10-14"
+        }
+      ]
+    }
+  ],
+  "unlisted": [
+    {
+      "web": "mpsa26_proceeding_2308445.pdf",
+      "note": "CAM paper in the MPSA 2026 proceedings. Served from public/files/ but linked from no page."
+    }
+  ]
+}

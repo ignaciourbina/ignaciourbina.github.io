@@ -17,7 +17,8 @@
     "validate:fix": "npm run lint:fix && npm run format",
     "prepare": "husky",
     "render:cv": "bash scripts/render-cv.sh",
-    "stamp:pdfs": "node scripts/stamp-pdf-versions.mjs"
+    "stamp:pdfs": "node scripts/stamp-pdf-versions.mjs",
+    "check:papers": "node scripts/check-papers.mjs"
   },
   "lint-staged": {
     "src/**/*.{ts,tsx}": [
