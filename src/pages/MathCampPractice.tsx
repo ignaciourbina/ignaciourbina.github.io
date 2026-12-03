@@ -89,7 +89,10 @@ export default function MathCampPractice() {
     return (
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
         <h1 className="text-2xl font-bold text-ink mb-4">Practice set not found</h1>
-        <Link to="/math-camp" className="text-green hover:text-green-hover transition-colors">
+        <Link
+          to="/teaching/math-camp"
+          className="text-green hover:text-green-hover transition-colors"
+        >
           Back to Math Camp
         </Link>
       </div>
@@ -99,7 +102,7 @@ export default function MathCampPractice() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
       <Link
-        to={`/math-camp/${unit.id}`}
+        to={`/teaching/math-camp/${unit.id}`}
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-green transition-colors mb-8"
       >
         <ArrowLeft size={16} />

@@ -36,7 +36,7 @@ function UnitCard({ unit }: { unit: MathCampUnit }) {
 
   return (
     <Link
-      to={`/math-camp/${unit.id}`}
+      to={`/teaching/math-camp/${unit.id}`}
       className="group bg-panel border border-line rounded-lg p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-green/30 flex flex-col"
     >
       <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -64,9 +64,16 @@ function UnitCard({ unit }: { unit: MathCampUnit }) {
 export default function MathCamp() {
   return (
     <div className="site-container py-12">
+      <nav className="text-sm text-muted mb-6">
+        <Link to="/teaching" className="hover:text-green transition-colors">
+          Teaching
+        </Link>
+        <span className="mx-2 text-muted-light">/</span>
+        <span>Math Camp</span>
+      </nav>
       <header className="mb-12">
         <span className="text-xs font-bold uppercase tracking-widest text-green mb-2 block">
-          Teaching materials
+          Stony Brook University · Graduate · Fall 2026, 2025, 2024
         </span>
         <h1 className="text-3xl md:text-4xl font-extrabold text-ink mb-3">{mathcamp.page.title}</h1>
         <p className="text-lg text-muted max-w-2xl mb-4">{mathcamp.page.subtitle}</p>

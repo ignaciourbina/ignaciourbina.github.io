@@ -1,62 +1,149 @@
 {
   "page": {
-    "title": "Teaching",
-    "description": "Teaching materials for quantitative methods courses: slides, notes, problem sets, exams, and R tutorials."
+    "title": "Teaching"
   },
-  "sections": {
-    "curatedMaterials": {
-      "title": "Curated Course Materials for Statistics",
-      "description": "A comprehensive repository of resources for teaching and learning statistics in political science.",
-      "liveDemoUrl": "https://iurbinah-teaching-materials.static.hf.space",
-      "liveDemoLabel": "Explore the Live Demo Site →",
-      "repositoryUrl": "https://github.com/ignaciourbina/stats-materials",
-      "repositoryLabel": "View Repository on GitHub →",
-      "contents": [
+  "institutions": [
+    {
+      "name": "Stony Brook University",
+      "courses": [
         {
-          "label": "Lecture Slides",
-          "description": "Ready-to-use .tex slides covering a full semester of topics"
+          "title": "Math Camp for Incoming Ph.D. Students",
+          "level": "Graduate",
+          "terms": "Fall 2026, 2025, 2024",
+          "to": "/teaching/math-camp"
         },
         {
-          "label": "Lecture Notes",
-          "description": "Detailed notes including advanced topics and in-depth explanations"
+          "code": "POL 201",
+          "title": "Introduction to Statistical Methods in Political Science",
+          "level": "Undergraduate",
+          "terms": "Winter 2026, Summer 2025, Spring 2025, Summer 2024",
+          "to": "/teaching/pol-201"
         },
         {
-          "label": "Problem Sets & Quizzes",
-          "description": "A vast bank of questions, solved problems, and compiled assignments"
+          "code": "POL 501",
+          "title": "Introductory Statistics",
+          "level": "Graduate",
+          "terms": "Fall 2024",
+          "to": "/teaching/pol-501"
+        }
+      ]
+    },
+    {
+      "name": "Finis Terrae University",
+      "courses": [
+        {
+          "title": "Behavioral Economics",
+          "terms": "2020, 2019, 2018",
+          "to": "/teaching/behavioral-economics",
+          "level": "Undergraduate"
         },
         {
-          "label": "Exams",
-          "description": "Midterm and final exams with solutions"
+          "title": "Microeconomics",
+          "terms": "2018, 2017, 2016",
+          "to": "/teaching/microeconomics",
+          "level": "Undergraduate"
         },
         {
-          "label": "R Programming",
-          "description": "Tutorials, problem sets, and a data analysis project using R"
+          "title": "Introduction to Economics",
+          "terms": "2016",
+          "to": "/teaching/introduction-to-economics",
+          "level": "Undergraduate"
+        }
+      ]
+    },
+    {
+      "name": "Adolfo Ibáñez University",
+      "courses": [
+        {
+          "title": "Industrial Organization",
+          "terms": "2016",
+          "to": "/teaching/industrial-organization",
+          "level": "Undergraduate"
         },
         {
-          "label": "Figures & Animations",
-          "description": "Plots, diagrams, and animations to illustrate key concepts"
+          "title": "Microeconomics II",
+          "terms": "2016",
+          "to": "/teaching/microeconomics-ii",
+          "level": "Undergraduate"
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "slug": "pol-201",
+      "code": "POL 201",
+      "title": "Introduction to Statistical Methods in Political Science",
+      "institution": "Stony Brook University",
+      "level": "Undergraduate",
+      "terms": "Winter 2026, Summer 2025, Spring 2025, Summer 2024",
+      "description": "Elementary statistical methods in empirical political science, focusing on the analysis of public opinion, survey research designs, sampling, and probability. The course considers the application of descriptive and inferential statistics to testing hypotheses on various political issues.",
+      "syllabi": [
+        {
+          "term": "Winter 2026",
+          "section": "POL 201.30",
+          "url": "/files/teaching/pol-201-syllabus-2026-winter.pdf",
+          "pages": 7
         },
         {
-          "label": "Formulas & Tables",
-          "description": "Handy formula sheets and distribution tables"
+          "term": "Summer 2025",
+          "section": "POL 201.30 / POL 501.30",
+          "url": "/files/teaching/pol-201-syllabus-2025-summer.pdf",
+          "pages": 6
+        },
+        {
+          "term": "Spring 2025",
+          "section": "POL 201.01",
+          "url": "/files/teaching/pol-201-syllabus-2025-spring.pdf",
+          "pages": 5
+        },
+        {
+          "term": "Summer 2024",
+          "section": "POL 201.30 / POL 501.30",
+          "url": "/files/teaching/pol-201-syllabus-2024-summer.pdf",
+          "pages": 5
         }
       ],
-      "demoNote": "Interactive visualizations are available online."
-    },
-    "toolsForTeaching": {
-      "title": "Tools for Teaching",
-      "featured": {
-        "title": "QuizView",
-        "description": "Preview and validate Brightspace quiz CSV files before uploading them to your LMS. Catches errors before students see them.",
-        "launchUrl": "https://ignaciourbina.github.io/quizview/",
-        "launchLabel": "Launch QuizView →"
-      }
-    },
-    "resources": {
-      "title": "Resources",
-      "books": {
-        "title": "Recommended Books",
-        "items": [
+      "materials": {
+        "title": "Curated Course Materials for Statistics",
+        "description": "A comprehensive repository of resources for teaching and learning statistics in political science.",
+        "liveDemoUrl": "https://iurbinah-teaching-materials.static.hf.space",
+        "liveDemoLabel": "Explore the Live Demo Site →",
+        "repositoryUrl": "https://github.com/ignaciourbina/stats-materials",
+        "repositoryLabel": "View Repository on GitHub →",
+        "contents": [
+          {
+            "label": "Lecture Slides",
+            "description": "Ready-to-use .tex slides covering a full semester of topics"
+          },
+          {
+            "label": "Lecture Notes",
+            "description": "Detailed notes including advanced topics and in-depth explanations"
+          },
+          {
+            "label": "Problem Sets & Quizzes",
+            "description": "A vast bank of questions, solved problems, and compiled assignments"
+          },
+          {
+            "label": "Exams",
+            "description": "Midterm and final exams with solutions"
+          },
+          {
+            "label": "R Programming",
+            "description": "Tutorials, problem sets, and a data analysis project using R"
+          },
+          {
+            "label": "Figures & Animations",
+            "description": "Plots, diagrams, and animations to illustrate key concepts"
+          },
+          {
+            "label": "Formulas & Tables",
+            "description": "Handy formula sheets and distribution tables"
+          }
+        ]
+      },
+      "readings": {
+        "books": [
           {
             "topic": "Causal Inference",
             "title": "The Effect",
@@ -66,7 +153,6 @@
           {
             "topic": "Statistics",
             "title": "OpenIntro Statistics",
-            "author": null,
             "note": "free online"
           },
           {
@@ -78,14 +164,10 @@
           {
             "topic": "Regression",
             "title": "Regression and Other Stories",
-            "author": "Gelman, Hill & Vehtari",
-            "note": null
+            "author": "Gelman, Hill & Vehtari"
           }
-        ]
-      },
-      "online": {
-        "title": "Online Resources",
-        "items": [
+        ],
+        "online": [
           {
             "title": "Seeing Theory",
             "url": "https://seeing-theory.brown.edu/",
@@ -108,6 +190,128 @@
           }
         ]
       }
+    },
+    {
+      "slug": "pol-501",
+      "code": "POL 501",
+      "title": "Introductory Statistics",
+      "institution": "Stony Brook University",
+      "level": "Graduate",
+      "terms": "Fall 2024",
+      "description": "This course acquaints students with statistics. It begins with the basics of applied statistical analysis, including probability and hypothesis testing, and builds to simple regression analysis. Requires use of computer packages.",
+      "syllabi": [
+        {
+          "term": "Fall 2024",
+          "section": "POL 501.30",
+          "url": "/files/teaching/pol-501-syllabus-2024-fall.pdf",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "slug": "behavioral-economics",
+      "title": "Behavioral Economics",
+      "institution": "Finis Terrae University",
+      "level": "Undergraduate",
+      "terms": "2020, 2019, 2018",
+      "syllabi": [
+        {
+          "term": "Semester I, 2020",
+          "section": "In Spanish",
+          "url": "/files/teaching/behavioral-economics-syllabus-2020-1.pdf",
+          "pages": 9
+        },
+        {
+          "term": "Semester I, 2019",
+          "section": "In Spanish",
+          "url": "/files/teaching/behavioral-economics-syllabus-2019-1.pdf",
+          "pages": 8
+        },
+        {
+          "term": "Semester I, 2018",
+          "section": "In Spanish",
+          "url": "/files/teaching/behavioral-economics-syllabus-2018-1.pdf",
+          "pages": 7
+        }
+      ]
+    },
+    {
+      "slug": "microeconomics",
+      "title": "Microeconomics",
+      "institution": "Finis Terrae University",
+      "level": "Undergraduate",
+      "terms": "2018, 2017, 2016",
+      "syllabi": [
+        {
+          "term": "Semester II, 2017",
+          "section": "In Spanish",
+          "url": "/files/teaching/microeconomics-syllabus-2017-2.pdf",
+          "pages": 10
+        },
+        {
+          "term": "Semester I, 2017",
+          "section": "In Spanish",
+          "url": "/files/teaching/microeconomics-syllabus-2017-1.pdf",
+          "pages": 8
+        },
+        {
+          "term": "Semester II, 2016",
+          "section": "In Spanish",
+          "url": "/files/teaching/microeconomics-syllabus-2016-2.pdf",
+          "pages": 4
+        }
+      ]
+    },
+    {
+      "slug": "introduction-to-economics",
+      "title": "Introduction to Economics",
+      "institution": "Finis Terrae University",
+      "level": "Undergraduate",
+      "terms": "2016",
+      "syllabi": [
+        {
+          "term": "Semester I, 2016",
+          "section": "In Spanish",
+          "url": "/files/teaching/introduction-to-economics-syllabus-2016-1.pdf",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "slug": "industrial-organization",
+      "title": "Industrial Organization",
+      "institution": "Adolfo Ibáñez University",
+      "level": "Undergraduate",
+      "terms": "2016",
+      "syllabi": [
+        {
+          "term": "Semester II, 2016",
+          "section": "In Spanish",
+          "url": "/files/teaching/industrial-organization-syllabus-2016-2.pdf",
+          "pages": 8
+        }
+      ]
+    },
+    {
+      "slug": "microeconomics-ii",
+      "title": "Microeconomics II",
+      "institution": "Adolfo Ibáñez University",
+      "level": "Undergraduate",
+      "terms": "2016",
+      "syllabi": [
+        {
+          "term": "Semester II, 2016",
+          "section": "In Spanish",
+          "url": "/files/teaching/microeconomics-ii-syllabus-2016-2.pdf",
+          "pages": 8
+        },
+        {
+          "term": "Semester I, 2016",
+          "section": "In Spanish",
+          "url": "/files/teaching/microeconomics-ii-syllabus-2016-1.pdf",
+          "pages": 10
+        }
+      ]
     }
-  }
+  ]
 }

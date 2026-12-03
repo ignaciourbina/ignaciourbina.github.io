@@ -1,11 +1,12 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
 import { usePageTracking } from './lib/analytics'
 import Home from './pages/Home'
 import Tools from './pages/Tools'
 import Research from './pages/Research'
 import Teaching from './pages/Teaching'
+import TeachingCourse from './pages/TeachingCourse'
 import About from './pages/About'
 import BPEL from './pages/BPEL'
 import CV from './pages/CV'
@@ -17,6 +18,13 @@ import MathCampViewer from './pages/MathCampViewer'
 import MathCampQuiz from './pages/MathCampQuiz'
 const MathCampPractice = lazy(() => import('./pages/MathCampPractice'))
 const GpuGateway = lazy(() => import('./pages/GpuGateway'))
+
+// Keeps old /math-camp links (unit pages, quizzes, graphs) working after the move
+function LegacyMathCampRedirect() {
+  const { pathname, search, hash } = useLocation()
+  const target = pathname.replace(/^\/math-camp/, '/teaching/math-camp')
+  return <Navigate replace to={target + search + hash} />
+}
 
 function App() {
   usePageTracking()
@@ -37,18 +45,21 @@ function App() {
         />
         <Route path="research" element={<Research />} />
         <Route path="teaching" element={<Teaching />} />
-        <Route path="math-camp" element={<MathCamp />} />
-        <Route path="math-camp/:unitId" element={<MathCampUnit />} />
-        <Route path="math-camp/:unitId/self-assessment" element={<MathCampQuiz />} />
+        <Route path="teaching/math-camp" element={<MathCamp />} />
+        <Route path="teaching/math-camp/:unitId" element={<MathCampUnit />} />
+        <Route path="teaching/math-camp/:unitId/self-assessment" element={<MathCampQuiz />} />
         <Route
-          path="math-camp/:unitId/practice"
+          path="teaching/math-camp/:unitId/practice"
           element={
             <Suspense fallback={null}>
               <MathCampPractice />
             </Suspense>
           }
         />
-        <Route path="math-camp/:unitId/:slug" element={<MathCampViewer />} />
+        <Route path="teaching/math-camp/:unitId/:slug" element={<MathCampViewer />} />
+        <Route path="teaching/:slug" element={<TeachingCourse />} />
+        {/* Math Camp lived at /math-camp until it moved under Teaching */}
+        <Route path="math-camp/*" element={<LegacyMathCampRedirect />} />
         <Route path="conferences" element={<Conferences />} />
         <Route path="conferences/:slug" element={<ConferenceViewer />} />
         <Route path="about" element={<About />} />

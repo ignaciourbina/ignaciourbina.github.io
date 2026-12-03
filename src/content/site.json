@@ -26,10 +26,6 @@
         "label": "Teaching"
       },
       {
-        "to": "/math-camp",
-        "label": "Math Camp"
-      },
-      {
         "to": "/conferences",
         "label": "Conferences"
       },

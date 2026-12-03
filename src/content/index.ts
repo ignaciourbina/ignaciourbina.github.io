@@ -93,12 +93,65 @@ export interface MathCampUnit {
   graphs: MathCampGraph[]
 }
 
+// Teaching: the index lists every course taught as instructor of record, by
+// institution; a course with a `to` link opens its own page. Math Camp has a
+// dedicated page tree; the other course pages come from `courses`.
+export interface TeachingListing {
+  code?: string
+  title: string
+  level?: string
+  terms: string
+  to?: string
+}
+
+export interface TeachingSyllabus {
+  term: string
+  section: string
+  url: string
+  pages: number
+}
+
+export interface TeachingMaterials {
+  title: string
+  description: string
+  liveDemoUrl: string
+  liveDemoLabel: string
+  repositoryUrl: string
+  repositoryLabel: string
+  contents: { label: string; description: string }[]
+}
+
+export interface TeachingReadings {
+  books: { topic: string; title: string; author?: string; note?: string }[]
+  online: { title: string; url: string; description: string }[]
+}
+
+// Courses taught in Chile have no course code, and their pages carry no
+// description because the syllabi (in Spanish) would need translating.
+export interface TeachingCourse {
+  slug: string
+  code?: string
+  title: string
+  institution: string
+  level: string
+  terms: string
+  description?: string
+  syllabi: TeachingSyllabus[]
+  materials?: TeachingMaterials
+  readings?: TeachingReadings
+}
+
 export const site = siteContent
 export const home = homeContent
 export const tools = toolsContent
 export const about = aboutContent
 export const research = researchContent
-export const teaching = teachingContent
+export const teaching = teachingContent as {
+  page: { title: string }
+  institutions: { name: string; courses: TeachingListing[] }[]
+  courses: TeachingCourse[]
+}
+export const getTeachingCourse = (slug: string) => teaching.courses.find((c) => c.slug === slug)
 export const conferences = conferencesContent as {
   page: typeof conferencesContent.page
   sections: typeof conferencesContent.sections

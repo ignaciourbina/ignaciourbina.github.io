@@ -12,7 +12,10 @@ export default function MathCampUnit() {
     return (
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
         <h1 className="text-2xl font-bold text-ink mb-4">Unit not found</h1>
-        <Link to="/math-camp" className="text-green hover:text-green-hover transition-colors">
+        <Link
+          to="/teaching/math-camp"
+          className="text-green hover:text-green-hover transition-colors"
+        >
           Back to Math Camp
         </Link>
       </div>
@@ -22,7 +25,7 @@ export default function MathCampUnit() {
   return (
     <div className="site-container py-12">
       <Link
-        to="/math-camp"
+        to="/teaching/math-camp"
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-green transition-colors mb-8"
       >
         <ArrowLeft size={16} />
@@ -71,7 +74,7 @@ export default function MathCampUnit() {
 
       {quiz && (
         <Link
-          to={`/math-camp/${unit.id}/self-assessment`}
+          to={`/teaching/math-camp/${unit.id}/self-assessment`}
           className="group bg-ink text-white rounded-lg p-6 mb-10 flex items-start gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover"
         >
           <ClipboardCheck size={22} className="shrink-0 mt-0.5 text-green" />
@@ -94,7 +97,7 @@ export default function MathCampUnit() {
 
       {practice && (
         <Link
-          to={`/math-camp/${unit.id}/practice`}
+          to={`/teaching/math-camp/${unit.id}/practice`}
           className="group bg-panel border border-line rounded-lg p-6 mb-10 flex items-start gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-green/30"
         >
           <PenLine size={22} className="shrink-0 mt-0.5 text-green" />
@@ -124,7 +127,7 @@ export default function MathCampUnit() {
           {unit.graphs.map((graph) => (
             <Link
               key={graph.slug}
-              to={`/math-camp/${unit.id}/${graph.slug}`}
+              to={`/teaching/math-camp/${unit.id}/${graph.slug}`}
               className="group bg-panel border border-line rounded-lg p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-green/30 block"
             >
               <h2 className="text-ink font-bold text-lg mb-2 group-hover:text-green transition-colors">
