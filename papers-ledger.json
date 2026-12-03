@@ -18,7 +18,7 @@
       "title": "The Conditional Activation Model: Uncovering Policy Demand Responses to AI-Driven Automation",
       "project": "01-Active/cam-policy-demand-automation",
       "tex": ["manuscript/v11/master.tex"],
-      "build": "latexmk -xelatex master.tex in manuscript/v11/. master.pdf holds the paper (pp. 1-17) and the Supplemental Information (pp. 18-52, S1-S35).",
+      "build": "latexmk -xelatex master.tex in manuscript/v11/. master.pdf holds the paper and the Supplemental Information (S1-S35); the page where the SI starts moves when the paper's length changes.",
       "watch": ["manuscript"],
       "files": [
         {
@@ -26,24 +26,24 @@
           "label": "Paper with Supplemental Information",
           "sources": ["manuscript/v11/master.pdf"],
           "derive": "copy",
-          "pages": 52,
-          "sha256": "1fcee8e4c10eb58053f8aea9ed59f807e7e78557d4f072f7c3699c01152fbfd4",
-          "sourceSha256": ["1fcee8e4c10eb58053f8aea9ed59f807e7e78557d4f072f7c3699c01152fbfd4"],
-          "sourceBuilt": "2026-11-23T15:46:46-05:00",
+          "pages": 53,
+          "sha256": "040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027",
+          "sourceSha256": ["040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027"],
+          "sourceBuilt": "2026-12-02T20:31:27-05:00",
           "published": "2026-12-02",
-          "note": "CAM repository commit 4e3e7c2 plus an uncommitted introduction edit ('perceived' to 'expert-rated occupational'). The Nov 22 build is kept in pdf-sources/_previous/."
+          "note": "Dec 2 build: CAM repository commit 68763ec plus an uncommitted edit to appendices/flexible-threshold.tex (four estimates up by 0.001). Earlier builds are kept in pdf-sources/_previous/."
         },
         {
           "web": "cam-appendix.pdf",
           "label": "Supplemental Information",
           "sources": ["manuscript/v11/master.pdf"],
-          "derive": "pages 18-52 of sources[0]: from the page titled 'Supplemental Information' to the end",
+          "derive": "pages 19-53 of sources[0]: from the page titled 'Supplemental Information' to the end",
           "pages": 35,
-          "sha256": "0b5a6bf5b4dc194ccc373ec781efbab3995a7279d958e1c3f3ab9445236198f3",
-          "sourceSha256": ["1fcee8e4c10eb58053f8aea9ed59f807e7e78557d4f072f7c3699c01152fbfd4"],
-          "sourceBuilt": "2026-11-23T15:46:46-05:00",
+          "sha256": "ca1cc66a2576ad62f5b2bbd322fa8cbb33c57eb29a2497719b1b9d2e6f532d48",
+          "sourceSha256": ["040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027"],
+          "sourceBuilt": "2026-12-02T20:31:27-05:00",
           "published": "2026-12-02",
-          "note": "Made with: pdfseparate -f 18 -l 52 master.pdf p-%02d.pdf, then pdfunite of those pages (qpdf is not installed)."
+          "note": "Made with: pdfseparate -f <first SI page> -l <last page> master.pdf p-%02d.pdf, then pdfunite of those pages (qpdf is not installed)."
         }
       ]
     },
