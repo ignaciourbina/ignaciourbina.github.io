@@ -27,11 +27,11 @@
           "sources": ["manuscript/v11/master.pdf"],
           "derive": "copy",
           "pages": 53,
-          "sha256": "040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027",
-          "sourceSha256": ["040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027"],
-          "sourceBuilt": "2026-12-02T20:31:27-05:00",
-          "published": "2026-12-02",
-          "note": "Dec 2 build: CAM repository commit 68763ec plus an uncommitted edit to appendices/flexible-threshold.tex (four estimates up by 0.001). Earlier builds are kept in pdf-sources/_previous/."
+          "sha256": "cea4cd72c5a3100460daa4935d443798c021faa163d3123d581d97a670a48772",
+          "sourceSha256": ["cea4cd72c5a3100460daa4935d443798c021faa163d3123d581d97a670a48772"],
+          "sourceBuilt": "2026-12-03T01:29:54-05:00",
+          "published": "2026-12-03",
+          "note": "Dec 3 build of CAM repository commit 018f11f (abstract in \"I\"; `make manuscript-anon` builds the \"we\" review copy as master-anon.pdf, which is never published here). Earlier builds are kept in pdf-sources/_previous/."
         },
         {
           "web": "cam-appendix.pdf",
@@ -39,10 +39,10 @@
           "sources": ["manuscript/v11/master.pdf"],
           "derive": "pages 19-53 of sources[0]: from the page titled 'Supplemental Information' to the end",
           "pages": 35,
-          "sha256": "ca1cc66a2576ad62f5b2bbd322fa8cbb33c57eb29a2497719b1b9d2e6f532d48",
-          "sourceSha256": ["040210a726020145c628533e992f6c74ec738b7e5d2967c270e8175ed35f1027"],
-          "sourceBuilt": "2026-12-02T20:31:27-05:00",
-          "published": "2026-12-02",
+          "sha256": "10a53a6b36114cee0d37dc05994a9b2df5cda8e0c16523431aa8d97e8c85c9e5",
+          "sourceSha256": ["cea4cd72c5a3100460daa4935d443798c021faa163d3123d581d97a670a48772"],
+          "sourceBuilt": "2026-12-03T01:29:54-05:00",
+          "published": "2026-12-03",
           "note": "Made with: pdfseparate -f <first SI page> -l <last page> master.pdf p-%02d.pdf, then pdfunite of those pages (qpdf is not installed)."
         }
       ]
