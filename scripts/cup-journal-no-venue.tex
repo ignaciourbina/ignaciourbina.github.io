@@ -1,0 +1,14 @@
+%% Website copy of a paper set in Cambridge's cup-journal class: removes the
+%% journal name (page 1 and running heads), the year/volume line and the
+%% publisher logo, so the posted PDF does not name the journal it is under
+%% review at. Insert right after \documentclass{cup-journal} in a scratch
+%% copy of the source; the class's own text and layout are otherwise unchanged.
+\makeatletter
+\AtBeginDocument{%
+  \def\cup@journal@name{}%
+  \patchcmd{\@maketitle}{\includegraphics[width=26mm]{cup-logo-new}}{}{}%
+    {\PackageError{website-copy}{logo patch failed}{}}%
+  \patchcmd{\@maketitle}{(\cup@year), {\volumefont\cup@vol}, \thepage--\pageref{LastPage}}{}{}%
+    {\PackageError{website-copy}{volume-line patch failed}{}}%
+}
+\makeatother

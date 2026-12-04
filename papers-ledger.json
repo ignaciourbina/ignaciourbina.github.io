@@ -83,12 +83,13 @@
           "web": "democratic-costs-police-violence-working-paper.pdf",
           "label": "Paper (anonymized)",
           "sources": ["studies/overleaf-bjps/pdf/2026-12-03_manuscript.pdf"],
-          "derive": "copy",
-          "sha256": "1c8bd3f8c60009bd5e311fa13bc95983ffee640d7f2c36d678a891e1afd11e84",
+          "derive": "rebuild of the source commit behind sources[0] without the journal name: git archive that commit of studies/overleaf-bjps (its own repo) into a scratch folder, insert scripts/cup-journal-no-venue.tex (this repo) right after \\documentclass in manuscript.tex, latexmk -pdf manuscript.tex",
+          "note": "The posted paper must not name the journal (Ignacio, 2026-12-04). Built from overleaf-bjps commit af50c4f; its text matches sources[0] except the removed journal name, year/volume line and publisher logo. The copy with the journal name is kept in pdf-sources/_previous/.",
+          "sha256": "5a01da5bb3dd3834bdea552631046f0febc847f980bd2a1ee46087c93a1a46a9",
           "pages": 39,
           "sourceSha256": ["1c8bd3f8c60009bd5e311fa13bc95983ffee640d7f2c36d678a891e1afd11e84"],
           "sourceBuilt": "2026-12-03T21:02:56-05:00",
-          "published": "2026-12-03"
+          "published": "2026-12-04"
         },
         {
           "web": "democratic-costs-police-violence-appendix.pdf",
