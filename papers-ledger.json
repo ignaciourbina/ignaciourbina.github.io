@@ -72,34 +72,34 @@
       ]
     },
     {
-      "id": "fractured-trust",
-      "title": "Fractured Trust: The Spillover Effects of Police Violence on Satisfaction with Democracy and Political Trust",
+      "id": "democratic-costs-police-violence",
+      "title": "The Democratic Costs of Police Violence: Effects on Satisfaction with Democracy",
       "project": "01-Active/fractured-trust",
-      "tex": ["studies/overleaf/main_manuscript_anonymous.tex", "studies/overleaf/appendix.tex"],
-      "build": "Compile in studies/overleaf/ (anonymized APSR submission).",
-      "watch": ["studies/overleaf", "studies/overleaf-bjps/pdf"],
+      "tex": ["studies/overleaf-bjps/manuscript.tex", "studies/overleaf-bjps/appendix.tex"],
+      "build": "Compile in studies/overleaf-bjps/ (anonymized BJPS submission, under review since 2026-12-03); the reading copies are in studies/overleaf-bjps/pdf/. Formerly Fractured Trust (see unlisted).",
+      "watch": ["studies/overleaf-bjps/pdf"],
       "files": [
         {
-          "web": "fractured-trust-working-paper.pdf",
+          "web": "democratic-costs-police-violence-working-paper.pdf",
           "label": "Paper (anonymized)",
-          "sources": ["studies/overleaf/main_manuscript_anonymous.pdf"],
+          "sources": ["studies/overleaf-bjps/pdf/2026-12-03_manuscript.pdf"],
           "derive": "copy",
-          "pages": 36,
-          "sha256": "99aa597d68b034eedf3811fb1bc5f538cedb2c22a7eefb68f5f3b6718b0f4bbc",
-          "sourceSha256": ["99aa597d68b034eedf3811fb1bc5f538cedb2c22a7eefb68f5f3b6718b0f4bbc"],
-          "sourceBuilt": "2026-11-04T18:51:20-05:00",
-          "published": "2026-11-05"
+          "sha256": "1c8bd3f8c60009bd5e311fa13bc95983ffee640d7f2c36d678a891e1afd11e84",
+          "pages": 39,
+          "sourceSha256": ["1c8bd3f8c60009bd5e311fa13bc95983ffee640d7f2c36d678a891e1afd11e84"],
+          "sourceBuilt": "2026-12-03T21:02:56-05:00",
+          "published": "2026-12-03"
         },
         {
-          "web": "fractured-trust-appendix.pdf",
+          "web": "democratic-costs-police-violence-appendix.pdf",
           "label": "Supplementary Information (anonymized)",
-          "sources": ["studies/overleaf/appendix.pdf"],
+          "sources": ["studies/overleaf-bjps/pdf/2026-12-03_appendix.pdf"],
           "derive": "copy",
-          "pages": 81,
-          "sha256": "6725e2c02e3eea35311ec6af7726ed433328fa68e96c61963d93487d206e8b2b",
-          "sourceSha256": ["6725e2c02e3eea35311ec6af7726ed433328fa68e96c61963d93487d206e8b2b"],
-          "sourceBuilt": "2026-11-04T19:12:31-05:00",
-          "published": "2026-11-05"
+          "sha256": "339d6fe9650fe682dd2ecd816ef299fc9972397e919cd647293c6bd794b45b5d",
+          "pages": 63,
+          "sourceSha256": ["339d6fe9650fe682dd2ecd816ef299fc9972397e919cd647293c6bd794b45b5d"],
+          "sourceBuilt": "2026-12-03T21:02:56-05:00",
+          "published": "2026-12-03"
         }
       ]
     },
@@ -199,6 +199,14 @@
     {
       "web": "mpsa26_proceeding_2308445.pdf",
       "note": "CAM paper in the MPSA 2026 proceedings. Served from public/files/ but linked from no page."
+    },
+    {
+      "web": "fractured-trust-working-paper.pdf",
+      "note": "Fractured Trust, paper of the anonymized APSR submission (built 2026-11-04, published 2026-11-05), the paper that became The Democratic Costs of Police Violence. Served from public/files/ at its old address so CVs and letters that link it still resolve, but linked from no page (Ignacio, 2026-12-03)."
+    },
+    {
+      "web": "fractured-trust-appendix.pdf",
+      "note": "Fractured Trust, Supplementary Information of the anonymized APSR submission (built 2026-11-04, published 2026-11-05), the paper that became The Democratic Costs of Police Violence. Served from public/files/ at its old address so CVs and letters that link it still resolve, but linked from no page (Ignacio, 2026-12-03)."
     }
   ]
 }
